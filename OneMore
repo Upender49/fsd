@@ -1,0 +1,94 @@
+
+ 
+>sudo apt install apache2 (for installing apache2 server)
+ 
+>sudo systemctl status apache2 (you will notice The Apache HTTP Server is active)
+
+ 
+> sudo systemctl start apache2 ( to start apache2 server)
+ 
+ 
+>list the html pages
+ 
+>index.html the default apache index page is displayed
+>display the contents of the file using cat command
+ 
+>check the permissions of the file using ls -l command
+ 
+ 
+>change the permissions of the file using chmod command
+ 
+---------------------------------------------------------------
+s3
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicRead",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::bucket-1-upender/*"
+    }
+  ]
+}
+
+
+--------------------------------------------------------------
+iam ec2-admin
+{
+"Version": "2012-10-17",
+"Statement": [
+{
+"Effect": "Allow", "Action": [
+"ec2:DescribeInstances", "ec2:DescribeImages", "ec2:DescribeVolumes", "ec2:DescribeTags", "ec2:DescribeSecurityGroups", "ec2:DescribeKeyPairs", "ec2:DescribeSnapshots"
+],
+"Resource": "*"
+},
+{
+"Effect": "Allow", "Action": [
+"ec2:StartInstances", "ec2:StopInstances"
+],
+"Resource": "arn:aws:ec2:*:*:instance/*"
+}
+]
+}
+--------------------------------------------------------
+
+1️⃣ time.tf
+provider "aws" {
+		region = "ap-south-1"
+	}
+
+2️⃣ main.tf
+resource "aws_s3_bucket" "mybucket" {
+  bucket = "give-unique-bucket-name-12345"
+
+  tags = {
+    Name        = "MyBucket"
+    Environment = "Dev"
+  }
+}
+------------------------------------------
+FROM python
+WORKDIR /app
+COPY . /app
+CMD ["python3","app.py"]
+=-------------------------------------------------------------
+msg.headers = {};
+msg.headers["Content-Type"] = "application/x-www-form-urlencoded";
+
+msg.method = "POST";
+
+var payload = {
+    "Body": "Hello dari Node-RED!",
+    "From": "whatsapp:+14155238886",
+    "To": "whatsapp:+919381165803"
+};
+
+msg.payload = Object.keys(payload).map(key =>
+    encodeURIComponent(key) + "=" + encodeURIComponent(payload[key])
+).join("&");
+
+return msg;
+-----------------------------------------------
